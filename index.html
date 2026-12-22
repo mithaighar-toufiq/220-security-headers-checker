@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>220 Security Headers Checker - Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="10" y="6" width="44" height="52" rx="4" fill="#fffdf5" stroke="#1c1917" stroke-width="3"/>
+      <path d="M18 20 H46 M18 30 H46 M18 40 H34" stroke="#a8a29e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="44" cy="46" r="11" fill="#15803d"/>
+      <path d="M38.5 46.5 L42.5 50.5 L50 41.5" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <p class="kicker">Project 220 <span class="tag">Cybersecurity</span></p>
+      <h1>Security Headers Checker</h1>
+      <p class="sub">Paste raw HTTP response headers and get a graded report with fixes.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="notice">
+    <strong>No site is contacted.</strong> This checker never fetches a real website. It only analyses header text you paste, or the built-in samples labelled SAMPLE below. To get real headers from your own site, run <code>curl -I your-own-site.example</code> in your terminal and paste the output here. For your own system and learning only. Never test other people's systems without written permission.
+  </section>
+
+  <section class="card">
+    <h2>1. Paste response headers</h2>
+    <div class="samples" role="group" aria-label="Built-in samples">
+      <span>Built-in samples (fictional, labelled SAMPLE):</span>
+      <button type="button" class="chip" data-sample="hardened">SAMPLE: hardened bank</button>
+      <button type="button" class="chip" data-sample="blog">SAMPLE: typical blog</button>
+      <button type="button" class="chip" data-sample="api">SAMPLE: JSON API</button>
+      <button type="button" class="chip" data-sample="legacy">SAMPLE: legacy site</button>
+    </div>
+    <label class="pasteLabel">Raw HTTP response headers (status line optional, one header per line)
+      <textarea id="headerInput" rows="13" spellcheck="false" placeholder="HTTP/2 200&#10;content-type: text/html; charset=utf-8&#10;strict-transport-security: max-age=31536000; includeSubDomains&#10;..."></textarea>
+    </label>
+    <p class="hint">Curl verbose output also works: leading "&lt; " prefixes are stripped automatically. Folded continuation lines and duplicate headers such as two Set-Cookie lines are handled.</p>
+    <div class="actions">
+      <button id="checkBtn" type="button" class="primary">Check headers</button>
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="copyFixesBtn" type="button">Copy all fix snippets</button>
+      <span id="copyStatus" aria-live="polite"></span>
+    </div>
+    <p id="errorOut" class="error" role="alert"></p>
+  </section>
+
+  <section class="card" id="reportCard" hidden>
+    <h2>2. Report</h2>
+    <div class="scoreRow">
+      <div class="gradeCircle" id="gradeCircle"><span id="gradeOut">-</span></div>
+      <div>
+        <p class="scoreLine"><span id="scoreOut">0</span> / 100 points</p>
+        <p id="parseSummary" class="summary"></p>
+        <div class="counts">
+          <span class="badge pass" id="passCount">PASS 0</span>
+          <span class="badge warn" id="warnCount">WARN 0</span>
+          <span class="badge fail" id="failCount">FAIL 0</span>
+        </div>
+      </div>
+    </div>
+    <div id="findingsOut"></div>
+    <h3>Other headers seen</h3>
+    <p id="otherHeaders" class="summary">None.</p>
+  </section>
+
+  <section class="card">
+    <h2>How the score works</h2>
+    <ul class="plain">
+      <li>11 checks, 100 points total. CSP is worth 20, HSTS 15, framing, MIME-sniffing, referrer and permissions policies 10 each, and cross-origin, caching, server-disclosure and cookie-flag checks 5 each.</li>
+      <li>PASS earns full points, WARN earns half, FAIL earns none. Grades: A+ from 95, A from 90, B from 80, C from 70, D from 60, F below 60.</li>
+      <li>A header being present is not enough: weak values such as a short HSTS max-age or a CSP with 'unsafe-inline' only earn WARN.</li>
+      <li>The score is a learning guide, not a security guarantee. A site can score A+ and still have serious application bugs.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Project 220 - Security Headers Checker - Cybersecurity</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

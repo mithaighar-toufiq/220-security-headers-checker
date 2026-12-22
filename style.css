@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #faf7f0; color: #1c1917;
+  font-family: Georgia, "Times New Roman", serif; line-height: 1.55;
+}
+.top { background: #fffdf5; border-bottom: 4px double #1c1917; padding: 22px 18px; }
+.brand { max-width: 980px; margin: 0 auto; display: flex; gap: 16px; align-items: center; }
+.logo { width: 62px; height: 62px; flex: 0 0 auto; }
+.kicker { margin: 0; font-family: Consolas, monospace; font-size: 14px; letter-spacing: 1px; color: #78716c; }
+.tag { background: #1c1917; color: #faf7f0; border-radius: 3px; padding: 1px 8px; }
+h1 { margin: 2px 0; font-size: 32px; }
+.sub { margin: 0; color: #57534e; font-style: italic; }
+main { max-width: 980px; margin: 0 auto; padding: 18px; }
+.notice { background: #fef3c7; border: 1px solid #d97706; border-left: 6px solid #d97706; padding: 12px 16px; }
+.notice code { font-family: Consolas, monospace; font-size: 14px; background: #fffbeb; padding: 1px 5px; }
+.card { background: #fffdf5; border: 1px solid #d6d3d1; padding: 18px; margin-top: 18px; box-shadow: 3px 3px 0 #e7e5e4; }
+h2 { margin-top: 0; font-size: 22px; border-bottom: 1px solid #d6d3d1; padding-bottom: 6px; }
+h3 { margin-bottom: 6px; }
+.samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; font-size: 15px; }
+.chip {
+  background: #faf7f0; border: 1px solid #1c1917; border-radius: 999px;
+  padding: 6px 14px; cursor: pointer; font-family: inherit; font-size: 14px;
+}
+.chip:hover { background: #1c1917; color: #faf7f0; }
+.pasteLabel { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+textarea {
+  width: 100%; font-family: Consolas, monospace; font-size: 14px; line-height: 1.45;
+  border: 1px solid #a8a29e; background: #ffffff; padding: 11px; color: #1c1917;
+}
+textarea:focus { outline: 2px solid #15803d; outline-offset: 1px; }
+.hint { color: #57534e; font-size: 14.5px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+button.primary {
+  background: #15803d; color: #ffffff; border: 0; border-radius: 4px;
+  padding: 11px 24px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+button.primary:hover { background: #166534; }
+.actions button:not(.primary) {
+  background: #fffdf5; border: 1px solid #1c1917; border-radius: 4px;
+  padding: 10px 18px; cursor: pointer; font-family: inherit; font-size: 15px;
+}
+.error { color: #b91c1c; font-weight: 700; min-height: 1.2em; }
+.scoreRow { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.gradeCircle {
+  width: 104px; height: 104px; border-radius: 50%; border: 5px solid #a8a29e;
+  display: flex; align-items: center; justify-content: center; background: #ffffff;
+}
+.gradeCircle span { font-size: 42px; font-weight: 800; }
+.gradeCircle.good { border-color: #15803d; color: #15803d; }
+.gradeCircle.mid { border-color: #d97706; color: #b45309; }
+.gradeCircle.bad { border-color: #b91c1c; color: #b91c1c; }
+.scoreLine { font-size: 26px; font-weight: 800; margin: 0; }
+.summary { color: #44403c; }
+.counts { display: flex; gap: 8px; }
+.badge {
+  font-family: Consolas, monospace; font-size: 13px; font-weight: 700;
+  padding: 3px 11px; border-radius: 999px; color: #ffffff;
+}
+.badge.pass { background: #15803d; }
+.badge.warn { background: #d97706; }
+.badge.fail { background: #b91c1c; }
+.finding { border: 1px solid #d6d3d1; border-left: 7px solid #a8a29e; padding: 13px 16px; margin: 12px 0; background: #ffffff; }
+.finding.pass { border-left-color: #15803d; }
+.finding.warn { border-left-color: #d97706; }
+.finding.fail { border-left-color: #b91c1c; }
+.finding h3 { margin: 0 0 4px; font-size: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.finding .points { margin-left: auto; font-family: Consolas, monospace; font-size: 13px; color: #78716c; }
+.finding .found { font-family: Consolas, monospace; font-size: 13.5px; background: #faf7f0; padding: 7px 10px; word-break: break-all; }
+.finding p { margin: 7px 0; }
+.fix { background: #1c1917; color: #bbf7d0; font-family: Consolas, monospace; font-size: 13.5px; padding: 10px 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.fixLabel { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #78716c; margin-bottom: 3px; }
+.plain li { margin: 6px 0; }
+footer { text-align: center; padding: 26px 16px 34px; color: #57534e; }
+.credit { font-weight: 800; color: #1c1917; letter-spacing: 1px; }
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  .brand { flex-direction: column; align-items: flex-start; }
+  .gradeCircle { width: 84px; height: 84px; }
+  .gradeCircle span { font-size: 34px; }
+}
